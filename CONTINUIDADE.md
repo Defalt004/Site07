@@ -2,9 +2,18 @@
 
 ## Estado atual (2026-11-29)
 
-**Pronto localmente, não publicado.** Build estático gerado em `dist/`, servido em http://127.0.0.1:4180/ (`npm start`). Testes de lógica e de navegador passando. Gate da Taste Skill **OPEN** (74 itens, rodadas esgotadas; ver abaixo). Prévia em Docker feita (contêiner `torra-lenta-site07:previa`, porta 8088): testes passando. Publicação continua não feita.
+**Publicado na Vercel:** https://site07-torra-lenta.vercel.app (projeto `site07-torra-lenta`, time Nicolas, ligado a `Defalt004/Site07`, branch `master`). Commit publicado: `7e22ba4`. Testes de lógica (13) e de navegador contra a URL pública passando.
 
-Nada foi commitado nem enviado. O repositório Git local foi iniciado (`git init`), sem commit.
+**Aprovado pelo Nicolas em 2026-11-29** ("o site está aprovado"). Gate da Taste Skill **fechado com a palavra dele** (`gate.mjs --done`, status `done`): o gate não rodou nessa fechada e 74 achados seguem abertos, aceitos por ele (lista abaixo).
+
+Pendências antes de dar o site por finalizado: número de WhatsApp (placeholder `5500000000000`), domínio definitivo (o atual é o provisório da Vercel) e Docker Desktop (não instalado nesta máquina; a prévia em contêiner não foi refeita).
+
+## Decisões do Nicolas sobre o gate da Taste Skill
+
+- **`scroll-reveal` (20):** mantido. As seções descem com transição; é o padrão de "transições de descida" do Nicolas (mesma decisão do Alcavo).
+- **Palco fixo da torra e rolagem controlada (`pinned`, `effect-kind`, `empty-area`, `sparse`, `moment-none`):** mantidos. É o conceito do site ("a rolagem é a torra").
+- **Estrutura de grade e altura das seções (`container-edges`, `section-height`, `one-section`, `split-pair` etc.):** mantida como está no site aprovado.
+- **Achados abertos aceitos:** `button-styles`, `cta`, `copy-headings`, `copy-headline`, `copy-buttons`, `copy-actions`, `copy-length`, `hero-fold` (390 px), `hero-enter`, `motion-layer`, `photo-weight` (srcset), `tap-size` (4), `nav`, `nav-family`, `skip-link`, `heading-scale`, `photo-credit` (confirmar que as fotos da biblioteca são de exemplo), `pricing-tiers`, `neighbour-ground`, `off-grid`, `section-gaps`, `section-tile`, `screen-short`, `screen-height`, `row-lines`, `edge-left`, `split-align`, `one-screen`, `no-visual`, `text-only`, `card-visual`. Podem virar correção se o Nicolas pedir.
 
 ## Decisões de Nicolas delegadas a mim
 
