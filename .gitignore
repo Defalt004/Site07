@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+out/
+.superpowers/
+_modelos/
+BMW/
+.env
+.env.*
+*.map
+*.pem
+*.key
+*.log
+shots/

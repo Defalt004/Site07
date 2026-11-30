@@ -1,0 +1,99 @@
+# CONTINUIDADE — Torra Lenta (Site07)
+
+## Estado atual (2026-11-29)
+
+**Pronto localmente, não publicado.** Build estático gerado em `dist/`, servido em http://127.0.0.1:4180/ (`npm start`). Testes de lógica e de navegador passando. Gate da Taste Skill **OPEN** (74 itens, rodadas esgotadas; ver abaixo). Prévia em Docker feita (contêiner `torra-lenta-site07:previa`, porta 8088): testes passando. Publicação continua não feita.
+
+Nada foi commitado nem enviado. O repositório Git local foi iniciado (`git init`), sem commit.
+
+## Decisões de Nicolas delegadas a mim
+
+Nicolas pediu para eu escolher nicho e tudo do site, a partir dos gostos dele. Escolhas minhas, para corrigir se quiser:
+
+- **Nicho:** torrefação de cafés especiais com loja e degustação, em BH (nicho ainda não existe no portfólio).
+- **Conceito de animação:** a rolagem é a torra (cru → torra escura, com temperatura e tempo ilustrativos).
+- **Nome:** Torra Lenta (busca em 29/11/2026 sem marca com esse nome; ver `names.json`).
+- **Tipo pela Taste Skill:** lugar (`place`). Sem shader nem cena 3D.
+- **Stack:** igual ao Confete e ao Site04, sem three.js.
+- **Visual:** caminho B da skill `carrossel-marketing` (visual único do projeto, sem três direções de teste). Paleta de torra, EB Garamond e Figtree.
+- **Fotos:** três de apoio do Wikimedia Commons (CC BY-SA 4.0, CC BY-SA 3.0, CC BY 2.0; nenhuma NC). Créditos no rodapé.
+- **Dados:** preços, horários, endereço de bairro e a frase de "torra semanal" são exemplos, marcados como tal.
+
+## Arquivos principais
+
+- `src/content.js` (todos os textos e dados), `src/Torra.jsx` (seções), `src/components/` (Header, Roast, Booking, Faq).
+- `src/lib/roast.js`, `src/lib/booking.js`, `src/lib/motion.js`.
+- `src/styles/` (`fonts.css`, `base.css`, `sections.css`, `motion.css`), `pages/` (`_app.jsx`, `_document.jsx`, `index.jsx`).
+- `public/` (`img/`, `share.jpg` 1200×630, `fonts/`, `favicon.svg`, `robots.txt`, `sitemap.xml`).
+- `vercel.json` (CSP e cabeçalhos), `scripts/serve.mjs` (servidor local com CSP, porta 4180).
+- `docs/superpowers/specs/2026-11-29-site07-torra-lenta-design.md` (documento de design), `docs/seguranca-site07.md` (procedimento de segurança).
+- `names.json` (busca do nome da marca), `tests/` (13 testes de lógica), `tests-browser/test_site07.py`.
+
+## Referências consultadas
+
+- Skill `design-taste-frontend` (SKILL.md, `references/plan-by-kind.md`), skill `carrossel-marketing` (SKILL.md), skill `superpowers:brainstorming`.
+- Guia de Mayk Brito (leitura integral, feita por subagente de leitura em 29/11/2026), `SEGURANCA-WEB.md`.
+- Vault: `Regras do vault`, `Mapa`, `Sites - Como o Site04 foi feito...`, `Sites - Stacks e armadilhas`, `Sites - Checklist de publicação`, `Sites - Segurança web`, `Sites - Direção de design e movimento`, `Artcraft - PhotoCraft e FigCraft`.
+- Fontes: Google Fonts (EB Garamond e Figtree, OFL 1.1), Wikimedia Commons (licenças nas fotos).
+
+## Testes e resultados (29/11/2026)
+
+- `node --test tests/`: **13 de 13** passam (estado da torra, agendamento e link wa.me).
+- `npm run build`: compila e exporta (`/` e `/404`), 1,5 MB em `dist/`.
+- `python -P tests-browser/test_site07.py`: **todos passam** (desktop 1440 com a torra mudando de etapa ao rolar; fotos carregadas; celular 390 com toque, formulário que abre o WhatsApp; movimento reduzido; sem JavaScript; console sem erros de página).
+- Capturas em `shots/` (ignorado pelo Git): hero, torra (desktop e celular), formulário, movimento reduzido.
+- `npm audit --omit=dev`: **0 vulnerabilidades**.
+- Varredura do `dist/`: **0 arquivos `.map`**; os dois trechos que casaram com padrões de segredo são código do Next (tipos de input e parser de URL), falso positivo verificado.
+- Cabeçalhos no servidor local: `nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`, CSP. Caminhos internos (`/.git/HEAD`, `/vercel.json`, `/.env`) dão 404.
+- **Gate da Taste Skill**: rodadas 1, 2 e 3 (limite). 83 → 78 → 74 itens. Corrigidos: contraste do texto secundário (4A3B32), foco visível, preço no primeiro tela, títulos com substantivo, ação nos cards, hero com altura de tela, `data-enter` no hero. Abertos, e por que:
+  - `scroll-reveal` (20): a Taste proíbe elementos que aparecem ao rolar; o padrão do Nicolas pede "transições de descida" (no Alcavo, aceito por waiver dele). **Decisão do Nicolas**: manter (waiver) ou remover.
+  - `pinned`, `effect-kind`, `empty-area`, `sparse`, `moment-none` (palco fixo da torra e rolagem controlada): é o conceito do site. Conflita com a regra de lugar ("sem movimento de rolagem em lugar"). **Decisão do Nicolas**, como foi feito no Site04.
+  - Estrutura de grade (`container-edges`, `edge-left`, `split-pair`, `row-lines`, `section-height`, `screen-short`, `one-section`, `section-air`, `section-gaps`): o gate espera a grade do kit (`assets/layout`) e seções de uma ou duas telas exatas. Não foi reescrito nesta sessão. **Decisão**: adotar o kit ou aceitar.
+  - `no-visual`, `text-only`, `card-visual`: seções só de texto (cafés, degustação, agendamento, dúvidas). Faltam fotos reais.
+  - `hero-enter`, `motion-layer`: o gate pede a linha `html.m-enter` e o `motion.css` do kit. Aqui a entrada depende de `data-motion`, aplicado por JavaScript, e o movimento é `src/styles/motion.css`.
+  - `hero-fold` (390 px): hero com 895 px no celular, acima da tela de 844 px.
+  - `button-styles`: inclui o link da marca como se fosse botão.
+
+## Pendências
+
+- [ ] **Decisão do Nicolas** sobre o `scroll-reveal` e o palco fixo da torra (ver gate acima).
+- [ ] Decidir se a estrutura de grade segue o kit da Taste Skill (reescrita) ou se aceitamos os FAILs de estrutura com waiver.
+- [x] Docker Desktop: prévia feita em 2026-11-29 (ver entrada abaixo).
+- [ ] Substituir o número de WhatsApp (`whatsappNumber`, placeholder `5500000000000`) e o e-mail (`.example`).
+- [ ] Endereço provisório `https://site07-torra-lenta.vercel.app` (`siteUrl`, `robots.txt`, `sitemap.xml`): confirmar o domínio antes de publicar.
+- [ ] Fotos reais da torrefação (as três de apoio são do Wikimedia Commons, com créditos).
+- [ ] Node: o projeto pede 22.x e a máquina tem Node 26 (aviso `EBADENGINE` no `npm install`). Build e testes rodaram em 26.
+- [ ] Indexação: o site está sem `noindex`. Confirmar com Nicolas antes de publicar.
+
+## Próximo passo
+
+Nicolas decide os três pontos de conflito com a Taste Skill. Depois: Docker Desktop, revisão final, e só então publicação (se ele pedir).
+
+---
+
+## Entrada 2026-11-29 — criação do Site07
+
+- **Objetivo:** site de teste 07 seguindo as regras e o conhecimento dos sites anteriores, com nicho e conceito escolhidos por mim.
+- **Decisões e motivos:** nicho de torrefação (BH, sem equivalente no portfólio); conceito "a rolagem é a torra" (animação ligada ao negócio, padrão do Site04); lugar pela Taste Skill (fotos e cor chapada, sem shader); stack do Confete/Site04 sem three.js; visual único da skill de imagens (caminho B) porque o Nicolas delegou as escolhas.
+- **Imagens (skill `carrossel-marketing`):** marca gerada com `nova_marca.py --direto`, paleta de torra ajustada à mão (`brand.json`, registro de unicidade atualizado). Fotos baixadas do Commons com licença verificada, melhoradas por Real-ESRGAN + PhotoCraft. Imagem de compartilhamento 1200×630 gerada pelo `lote.py` (QA sem falhas).
+- **Arquivos alterados:** pasta `Site07/` inteira (nova). Em `Edicaoimagens/`: `clientes/torra-lenta/` (marca, fotos, briefing, projeto `share-site07`), `clientes/_registro.json` (entrada `torra-lenta`). Em `ProjetoSite/`: nada além desta pasta, até o fim desta entrada.
+- **Erros meus corrigidos:** rodei `nova_marca.py --help` e ele criou a marca de teste "help" (removida); o lote gravou em pasta com espaço "torra lenta" (removida, corrigido o slug); o produto sem motivo `foto` não desenhou a foto (corrigido); `taskkill /IM node.exe` derrubou todos os processos Node da máquina ao reiniciar o servidor (troquei por matar só a porta 4180).
+- **Testes:** 13 de lógica, 21 de navegador, `npm audit` limpo, 0 mapas, cabeçalhos conferidos, gate Taste OPEN 74 (três rodadas).
+- **Pendências:** as da seção acima.
+
+
+---
+
+## Entrada 2026-11-29 (tarde) — vitrine, fichas dos cafés e prévia Docker
+
+- **Vitrine dos cafés** na home (`src/components/Vitrine.jsx`): três cards com foto, processo, torra, notas e preço; setas anterior/próximo e contador; sem troca automática; cada card leva à ficha.
+- **Fichas** em `pages/cafes/[slug].jsx` (rotas estáticas `/cafes/canastra/`, `/cafes/sul-de-minas/`, `/cafes/cerrado/`): foto quadrada, ficha (processo, torra, embalagem, indicado para, preço de exemplo), botão de WhatsApp com o café, volta à vitrine. Metadados e `og:image` por café.
+- **Trailing slash** ligado em `next.config.mjs`; sitemap com as três fichas.
+- **Fotos:** três fotos de grãos com licença verificada (domínio público e CC BY 4.0), passadas pelo acabamento da skill `carrossel-marketing` (Real-ESRGAN + PhotoCraft) e cortadas em 1200×1200. Créditos em `Edicaoimagens/clientes/torra-lenta/fotos/CREDITOS.md`. Não usei embalagem de marca real.
+- **Prévia Docker:** `Dockerfile` em dois estágios (Node 22 compila, nginx 1.27 serve o `dist/`), com `docker/nginx.conf` replicando cabeçalhos e CSP do `vercel.json`. Imagem `torra-lenta-site07:previa`, contêiner na porta 8088.
+  - Rotas: `/cafes/canastra/` 200; `/cafes/canastra` 301; 404 próprio.
+  - Cabeçalhos: CSP, `nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy` presentes.
+  - `/.git/HEAD` e `/vercel.json` dão 404; zero `.map`; zero arquivos ocultos.
+- **Testes contra a prévia (`SITE_URL=http://127.0.0.1:8088`):** `test_site07.py` 21/21 e `test_vitrine.py` 19/19, incluindo desktop 1440, celular 390 com toque, movimento reduzido, sem JavaScript e console sem erros.
+- **Correções nesta entrada:** trilho da vitrine não levava o segundo café ao início (recuo à direita no trilho); cabeçalho das fichas com logo apontando para `#inicio` (agora `/`); texto "a torra é feita na semana do pedido" marcado como exemplo.
+- **Não publicado.** Falta sua ordem para o push (que já publica pela Vercel) e a decisão sobre os três conflitos da Taste Skill.

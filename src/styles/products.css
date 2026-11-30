@@ -1,0 +1,86 @@
+/* Apresentação dos cafés (home) e ficha de cada café (páginas /cafes/<slug>/). */
+
+/* Vitrine: trilho com rolagem por toque e setas. Sem troca automática. */
+.vitrine { margin-top: 44px; }
+.vitrine-trilho {
+  list-style: none;
+  margin: 0;
+  padding: 0 18% 8px 0;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.vitrine-slide { flex: 0 0 82%; scroll-snap-align: start; }
+.vitrine-link {
+  display: block;
+  height: 100%;
+  background: var(--linho);
+  border-radius: var(--raio);
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 300ms cubic-bezier(.2,.7,.2,1);
+}
+.vitrine-link:hover { transform: translateY(-2px); }
+.vitrine-foto { display: block; aspect-ratio: 1 / 1; overflow: hidden; }
+.vitrine-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(.2,.7,.2,1); }
+.vitrine-link:hover .vitrine-foto img { transform: scale(1.03); }
+.vitrine-info { display: flex; flex-direction: column; gap: 6px; padding: 24px; }
+.vitrine-origem { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; line-height: 1.1; }
+.vitrine-notas { color: var(--texto-apoio); }
+.vitrine-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cinza-claro);
+  font-weight: 600;
+}
+.vitrine-ver { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.vitrine-controles { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+.vitrine-seta {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font: 600 1.3rem/1 var(--sans);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms cubic-bezier(.2,.7,.2,1);
+}
+.vitrine-seta:hover:not(:disabled) { background: var(--tinta); color: var(--creme); transform: scale(1.04); }
+.vitrine-seta:active:not(:disabled) { transform: scale(0.96); }
+.vitrine-seta:disabled { opacity: 0.35; cursor: default; }
+.vitrine-contador { font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) {
+  .vitrine-slide { flex-basis: 440px; }
+  .vitrine-trilho { padding-right: calc(100% - 440px); }
+}
+
+/* Ficha do café */
+.produto { padding-top: calc(var(--cabecalho) + 24px); padding-bottom: 96px; }
+.migalhas { font-size: 0.95rem; color: var(--texto-apoio); margin-bottom: 28px; }
+.migalhas a { color: var(--texto); }
+.produto-grid { display: grid; gap: 40px; align-items: start; }
+.produto-foto { margin: 0; border-radius: var(--raio); overflow: hidden; aspect-ratio: 1 / 1; }
+.produto-foto img { width: 100%; height: 100%; object-fit: cover; }
+.produto-texto h1 { font-size: clamp(2.6rem, 4.4vw, 4rem); margin: 8px 0 14px; }
+.produto-notas { font-size: 1.2rem; font-weight: 600; }
+.produto-descricao { margin-top: 16px; color: var(--texto-apoio); font-size: 1.1rem; max-width: 56ch; }
+.produto-ficha {
+  margin: 28px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+.produto-ficha dt { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-apoio); }
+.produto-ficha dd { margin: 4px 0 0; font-size: 1.1rem; }
+.produto-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+@media (min-width: 900px) {
+  .produto-grid { grid-template-columns: 1fr 1fr; gap: 72px; }
+}

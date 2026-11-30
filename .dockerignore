@@ -1,0 +1,10 @@
+node_modules
+dist
+shots
+.next
+.git
+.taste-skill
+.superpowers
+npm-debug.log
+*.log
+*.map

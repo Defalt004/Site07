@@ -1,0 +1,117 @@
+/* Movimento do Site07. Só vale com html[data-motion="on"], que o JavaScript liga sem
+   movimento reduzido. Sem JavaScript ou com prefers-reduced-motion, tudo fica visível e estático.
+   Animar só transform, opacity, translate, rotate e scale. */
+
+/* Cabeçalho que some ao descer e volta ao subir */
+.site-header { transition: transform 350ms cubic-bezier(.2,.7,.2,1); }
+.site-header.is-hidden { transform: translateY(-100%); }
+
+/* Botões: passo no hover, aperto no clique */
+.botao { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms cubic-bezier(.2,.7,.2,1); }
+.botao:hover { transform: translateY(-1px) scale(1.01); }
+.botao:active { transform: scale(0.98); transition-duration: 80ms; }
+
+/* Torra com rolagem: só aparece com movimento ligado */
+.torra-trilha { display: none; }
+
+html[data-motion="on"] .torra-lista { display: none; }
+html[data-motion="on"] .torra-trilha { display: block; position: relative; height: 340vh; }
+html[data-motion="on"] .torra-palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--creme);
+}
+html[data-motion="on"] .torra-palco-grid {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+html[data-motion="on"] .torra-visual {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 460 / 380;
+  justify-self: center;
+}
+html[data-motion="on"] .torra-monte {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 450ms ease;
+}
+html[data-motion="on"] .grao-corpo {
+  fill: var(--cor);
+  stroke: rgba(43, 27, 20, 0.3);
+  stroke-width: 2;
+  transition: none;
+}
+html[data-motion="on"] .grao-fenda {
+  fill: none;
+  stroke: rgba(43, 27, 20, 0.4);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+html[data-motion="on"] .torra-etapa { font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin: 8px 0 14px; }
+html[data-motion="on"] .torra-descricao { font-size: 1.1rem; color: var(--texto-apoio); max-width: 46ch; }
+html[data-motion="on"] .torra-medidas {
+  display: flex;
+  gap: 36px;
+  margin: 26px 0 0;
+}
+html[data-motion="on"] .torra-medidas dt { font-size: 0.85rem; color: var(--texto-apoio); }
+html[data-motion="on"] .torra-medidas dd { margin: 0; font-family: var(--serif); font-size: 1.9rem; font-weight: 600; }
+html[data-motion="on"] .torra-termometro {
+  margin-top: 22px;
+  height: 8px;
+  max-width: 360px;
+  border-radius: 999px;
+  background: var(--linho);
+  overflow: hidden;
+}
+html[data-motion="on"] .torra-termometro-fill {
+  display: block;
+  height: 100%;
+  background: var(--caramelo);
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+}
+@media (min-width: 900px) {
+  html[data-motion="on"] .torra-palco-grid { grid-template-columns: 1fr 1fr; gap: 72px; }
+  html[data-motion="on"] .torra-visual { width: 100%; justify-self: stretch; }
+}
+
+/* Revelação ao entrar na tela (uma vez). Usa translate, para não brigar com o hover (transform). */
+html[data-motion="on"] [data-reveal] {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 700ms ease, translate 700ms cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--d, 0) * 70ms);
+}
+html[data-motion="on"] [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Entrada do hero: uma vez ao carregar */
+@keyframes entrada {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+html[data-motion="on"] [data-enter] {
+  animation: entrada 900ms cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* Movimento reduzido: nada se move, nada some */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  html[data-motion="on"] .torra-trilha { display: none; }
+  html[data-motion="on"] .torra-lista { display: grid; }
+}
