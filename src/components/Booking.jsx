@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { agendamento, whatsappNumber } from '../content';
 import { validarAgendamento, montarMensagem, linkWhatsapp } from '../lib/booking';
+import Icone from './Icone';
 
 const INICIAL = { nome: '', data: '', pessoas: '2', cafe: '' };
 
@@ -35,6 +36,20 @@ export default function Booking() {
         <div className="agendar-texto" data-reveal>
           <h2 id="agendar-titulo" className="titulo-secao">{agendamento.titulo}</h2>
           <p className="texto-secao">{agendamento.texto}</p>
+          <ul className="fatos">
+            {agendamento.fatos.map((f) => (
+              <li key={f.titulo} className="fato">
+                <span className="fato-icone"><Icone nome={f.icone} /></span>
+                <span>
+                  <strong className="fato-titulo">{f.titulo}</strong>
+                  <span className="fato-texto">{f.texto}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <figure className="agendar-figura">
+            <img src={agendamento.imagem} alt={agendamento.imagemAlt} width="1600" height="1200" loading="lazy" decoding="async" />
+          </figure>
         </div>
 
         <form className="agendar-form" onSubmit={enviar} noValidate data-reveal>

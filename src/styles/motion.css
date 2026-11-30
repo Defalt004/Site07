@@ -79,7 +79,7 @@ html[data-motion="on"] .torra-termometro-fill {
   transform: scaleX(var(--p, 0));
 }
 @media (min-width: 900px) {
-  html[data-motion="on"] .torra-palco-grid { grid-template-columns: 1fr 1fr; gap: 72px; }
+  html[data-motion="on"] .torra-palco-grid { grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: start; }
   html[data-motion="on"] .torra-visual { width: 100%; justify-self: stretch; }
 }
 

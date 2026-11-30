@@ -86,10 +86,12 @@ export const cafes = {
 export const degustacao = {
   titulo: 'Como acontece uma degustação',
   texto: 'Quarenta minutos, em balcão, com três xícaras lado a lado (exemplo).',
+  imagem: '/img/degustacao-prova.jpg',
+  imagemAlt: 'Duas tigelas brancas de prova de café com a crosta de pó ainda na superfície',
   passos: [
-    { titulo: 'Você escolhe as origens', texto: 'Três xícaras, uma de cada lote, lado a lado.' },
-    { titulo: 'A gente conta a torra', texto: 'Mostramos a curva de cada lote: temperatura, tempo e cor.' },
-    { titulo: 'Você prova e decide', texto: 'Se gostar de um café, leva o pacote para casa.' },
+    { titulo: 'Você escolhe as origens', texto: 'Três xícaras, uma de cada lote, lado a lado.', icone: 'grao' },
+    { titulo: 'A gente conta a torra', texto: 'Mostramos a curva de cada lote: temperatura, tempo e cor.', icone: 'chama' },
+    { titulo: 'Você prova e decide', texto: 'Se gostar de um café, leva o pacote para casa.', icone: 'xicara' },
   ],
 };
 
@@ -115,6 +117,13 @@ export const loja = {
 export const agendamento = {
   titulo: 'Agende sua degustação',
   texto: 'Preencha os dados e a gente abre uma conversa no WhatsApp com eles já escritos.',
+  imagem: '/img/agendar-barista.jpg',
+  imagemAlt: 'Máquina de espresso soltando vapor no balcão, com xícaras empilhadas e jarras de leite coloridas',
+  fatos: [
+    { icone: 'relogio', titulo: 'Quarenta minutos', texto: 'Três xícaras, em balcão (exemplo).' },
+    { icone: 'pessoas', titulo: 'De 1 a 12 pessoas', texto: 'Grupos maiores, por conversa.' },
+    { icone: 'calendario', titulo: 'Terça a sábado', texto: 'Sábado de manhã com o torrador ligado.' },
+  ],
   campos: {
     nome: { rotulo: 'Seu nome', ajuda: 'Como devemos chamar você.' },
     data: { rotulo: 'Dia da degustação', ajuda: 'Atendemos de terça a sábado.' },
@@ -132,6 +141,10 @@ export const agendamento = {
 
 export const duvidas = {
   titulo: 'Dúvidas sobre o café e a loja',
+  imagem: '/img/cafes/sul-de-minas.jpg',
+  imagemAlt: 'Tigela branca cheia de grãos de café torrados em tom claro',
+  chamada: 'Não achou a sua dúvida? A gente responde no WhatsApp.',
+  acao: 'Tirar dúvida no WhatsApp',
   itens: [
     { pergunta: 'Vocês vendem o grão moído?', resposta: 'Vendemos. Moemos na hora do pedido, no método que você usa: coado, prensa ou espresso.' },
     { pergunta: 'Vocês entregam?', resposta: 'Entregamos em Belo Horizonte. Frete e prazo: a confirmar (exemplo).' },
@@ -142,6 +155,6 @@ export const duvidas = {
 
 export const rodape = {
   aviso: 'Torra Lenta é um projeto conceitual de portfólio. Nomes, preços, horários e endereço são fictícios.',
-  creditos: 'Fotos de apoio do Wikimedia Commons: Jameswasswa (CC BY-SA 4.0), Øristeriet (CC BY-SA 3.0) e Bex Walton (CC BY 2.0). Substituir por fotos da torrefação antes de uso comercial.',
+  creditos: 'Fotos de apoio do Wikimedia Commons: Jameswasswa (CC BY-SA 4.0), Øristeriet (CC BY-SA 3.0), Bex Walton (CC BY 2.0), Visitor7 (CC BY-SA 3.0), Shixart1985 (CC BY 2.0), Alorin (CC BY 4.0) e Jon Sullivan (domínio público). Substituir por fotos da torrefação antes de uso comercial.',
   feitoPor: 'Projeto de portfólio da Alcavo.',
 };

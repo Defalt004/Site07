@@ -5,6 +5,7 @@ import Booking from './components/Booking';
 import Faq from './components/Faq';
 import Vitrine from './components/Vitrine';
 import Rodape from './components/Rodape';
+import Icone from './components/Icone';
 import { iniciarMovimento } from './lib/motion';
 import { linkWhatsapp } from './lib/booking';
 import {
@@ -65,10 +66,14 @@ export default function Torra() {
           <div className="wrap">
             <h2 id="degustacao-titulo" className="titulo-secao" data-reveal>{degustacao.titulo}</h2>
             <p className="texto-secao" data-reveal>{degustacao.texto}</p>
+            <figure className="degustacao-figura" data-reveal>
+              <img src={degustacao.imagem} alt={degustacao.imagemAlt} width="1500" height="1000" loading="lazy" decoding="async" />
+            </figure>
             <ol className="passos">
               {degustacao.passos.map((p, i) => (
                 <li key={p.titulo} className="passo" data-reveal style={{ '--d': i }}>
-                  <span className="passo-numero" aria-hidden="true">{i + 1}</span>
+                  <span className="passo-icone"><Icone nome={p.icone} /></span>
+                  <p className="etiqueta passo-etiqueta">Passo {i + 1}</p>
                   <h3>{p.titulo}</h3>
                   <p>{p.texto}</p>
                 </li>
@@ -79,13 +84,13 @@ export default function Torra() {
 
         <section id="torrador" className="secao torrador" aria-labelledby="torrador-titulo">
           <div className="wrap torrador-grid">
-            <figure className="torrador-figura" data-reveal>
-              <img src={torrador.imagem} alt={torrador.imagemAlt} width="1200" height="1600" loading="lazy" decoding="async" />
-            </figure>
             <div className="torrador-texto" data-reveal>
               <h2 id="torrador-titulo" className="titulo-secao">{torrador.titulo}</h2>
               <p className="texto-secao">{torrador.texto}</p>
             </div>
+            <figure className="torrador-figura" data-reveal>
+              <img src={torrador.imagem} alt={torrador.imagemAlt} width="1200" height="1600" loading="lazy" decoding="async" />
+            </figure>
           </div>
         </section>
 

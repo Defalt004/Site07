@@ -59,12 +59,11 @@ h3 { font-size: 1.5rem; }
 
 p { margin: 0; text-wrap: pretty; }
 
+/* Container: a caixa do .wrap é a linha do conteúdo (margem por fora, sem padding por dentro). */
 .wrap {
-  width: 100%;
+  width: calc(100% - 2 * var(--margem));
   max-width: var(--largura);
   margin: 0 auto;
-  padding-left: var(--margem);
-  padding-right: var(--margem);
   box-sizing: border-box;
 }
 
@@ -173,8 +172,7 @@ select:focus-visible {
 .marca-simbolo {
   width: 22px;
   height: 28px;
-  border-radius: 50%;
-  background: var(--caramelo);
+  color: var(--caramelo);
   transform: rotate(-18deg);
 }
 .menu { display: none; gap: 26px; }

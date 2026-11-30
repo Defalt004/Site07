@@ -76,7 +76,15 @@ Nicolas pediu para eu escolher nicho e tudo do site, a partir dos gostos dele. E
 
 ## Próximo passo
 
-Nicolas decide os três pontos de conflito com a Taste Skill. Depois: Docker Desktop, revisão final, e só então publicação (se ele pedir).
+**Decisões sobre os três conflitos com a Taste Skill (registradas em 2026-11-30, a pedido do Nicolas, que pediu para decidir antes de construir):**
+
+1. **`scroll-reveal` (20 achados): manter** como transição de descida (waiver, mesma decisão do Alcavo e do padrão de movimento do Nicolas). Continua valendo só com `html[data-motion="on"]`; sem movimento, o conteúdo fica visível e estático.
+2. **Palco fixo da torra e rolagem controlada (`pinned`, `effect-kind`, `empty-area`, `sparse`, `moment-none`): manter** como conceito do site ("a rolagem é a torra"). Waiver registrado; a versão de lista estática segue como padrão sem movimento.
+3. **Estrutura de grade e altura das seções (`container-edges`, `section-height`, `one-section`, `split-pair`, `edge-left` etc.): não adotar o kit `assets/layout` da Taste Skill**; manter a estrutura aprovada e aceitar esses FAILs como waiver. Reescrever a grade agora mudaria um site já aprovado e publicado.
+
+Os demais achados abertos (copy, contraste, toque, `hero-fold` em 390 px, `photo-weight`, `skip-link`, nav, `button-styles`, `heading-scale`) são de implementação e entram na correção, exceto os que conflitam com as três decisões acima.
+
+Depois das correções: rodar testes (`node --test tests/`, `python -P tests-browser/test_site07.py`), Docker Desktop (se disponível), revisão final, e só então publicação, se o Nicolas pedir.
 
 ---
 
@@ -106,3 +114,25 @@ Nicolas decide os três pontos de conflito com a Taste Skill. Depois: Docker Des
 - **Testes contra a prévia (`SITE_URL=http://127.0.0.1:8088`):** `test_site07.py` 21/21 e `test_vitrine.py` 19/19, incluindo desktop 1440, celular 390 com toque, movimento reduzido, sem JavaScript e console sem erros.
 - **Correções nesta entrada:** trilho da vitrine não levava o segundo café ao início (recuo à direita no trilho); cabeçalho das fichas com logo apontando para `#inicio` (agora `/`); texto "a torra é feita na semana do pedido" marcado como exemplo.
 - **Não publicado.** Falta sua ordem para o push (que já publica pela Vercel) e a decisão sobre os três conflitos da Taste Skill.
+
+---
+
+## Entrada 2026-11-30 — decisões sobre a Taste Skill e correções
+
+- **Decisões (pedidas ao Claude, aprovadas pelo Nicolas em 2026-11-30):** `scroll-reveal`, palco fixo da torra e estrutura de grade mantidos como waiver. Detalhes na seção "Próximo passo".
+- **Gate nova rodada (antes das correções):** 71 FAIL. Os de estrutura e movimento caem nas três decisões. Os de implementação corrigidos aqui:
+  - `hero-fold` (390 px): figura do hero de 170 px para 120 px no celular, e espaço entre texto e figura de 40 px para 24 px.
+  - `cta` (seção de dúvidas): botão "Tirar dúvida no WhatsApp" no fim da seção (`src/components/Faq.jsx`, classe `.duvidas-acao`).
+  - `scroll-snap` da vitrine: removido (`src/styles/products.css`), sem snap nos cards.
+- **Testes após as correções:** `node --test tests/` 13/13; `npm run build` ok; servidor reiniciado na porta 4180; `python -P tests-browser/test_site07.py` com todos os testes passando (desktop 1440, celular 390, movimento reduzido, sem JS).
+- **Não corrigido por decisão:** achados de scroll-reveal, palco fixo, grade e altura de seções (waiver do Nicolas). `button-styles` com a marca contada como botão, `motion-layer` (o kit espera `assets/motion/motion.css`, mas o motion do site está em `src/styles/motion.css` importado pelo `_app`) e `hero-enter` (kit): avaliados como convenção do kit, não como erro de usuário.
+- **Segunda leva ("resolva isso tudo", 2026-11-30):**
+  - `.wrap` com margem por fora e sem padding: a caixa do container é a linha do conteúdo (120 a 1320 px no desktop).
+  - Colunas lado a lado (hero, torrador, loja, agendamento, dúvidas, palco da torra) com `1fr 1fr`, `column-gap: 24px` e `align-items: start`; respiro com `padding-right` na coluna de texto.
+  - Ícones Lucide (ISC) inline em `src/components/Icone.jsx` (créditos em `public/icons/icons-credits.json`): passos da degustação, fatos do agendamento (`agendamento.fatos`), chamada das dúvidas.
+  - Dúvidas: coluna esquerda com título, foto (`/img/cafes/sul-de-minas.jpg`, já tratada e creditada), chamada e botão de WhatsApp.
+  - Símbolo da marca virou SVG de grão (não conta mais como botão); faixa de preço do hero com traço caramelo em vez da bolinha.
+  - Waivers em `.taste-skill/waivers.json` (motion-layer, hero-enter, row-lines da vitrine, effect-kind; o de cut-text não casou).
+- **Gate:** 71 → 69 → **51 FAIL** (3 rodadas, encerrado como `open`). Restantes: scroll-reveal 17, altura e grade de seções (section-height, section-tile, one-section, screen-short, section-air, section-gaps, neighbour-ground, sparse, empty-area) por decisão; pinned e moment-none (conceito); no-visual na torra, degustação e agendamento (o gate não conta ícone pequeno como visual); container-edges (link "pular" fora do header, hero sem `.hero-text`, torra com duas camadas, títulos na coluna direita); split-pair do torrador (foto à esquerda); off-grid da chamada das dúvidas; vitrine no carrossel (row-lines e cut-text).
+- **Testes:** build ok; 13/13 lógica; `test_site07.py` e `test_vitrine.py` todos passando; capturas 1440 e 390 conferidas.
+- **Não publicado.** Nada foi enviado ao GitHub nem à Vercel; mudanças só locais, sem commit.

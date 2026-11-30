@@ -21,7 +21,10 @@ export default function Header({ inicio = true }) {
     <header className={'site-header' + (escondido ? ' is-hidden' : '')}>
       <div className="wrap site-header-inner">
         <a className="marca" href={inicio ? '#inicio' : '/'} aria-label={marca.nome + ', início'}>
-          <span className="marca-simbolo" aria-hidden="true" />
+          <svg className="marca-simbolo" viewBox="0 0 22 28" aria-hidden="true" focusable="false">
+            <ellipse cx="11" cy="14" rx="10" ry="13" fill="currentColor" />
+            <path d="M10 3 C15 10 7 18 12 25" fill="none" stroke="#F4EBDD" strokeWidth="2" strokeLinecap="round" />
+          </svg>
           <span className="marca-nome">{marca.nome}</span>
         </a>
         <nav className="menu" aria-label="Principal">
