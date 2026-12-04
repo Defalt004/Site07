@@ -15,3 +15,10 @@ shots/
 
 # perfil temporário do navegador do verificador da Taste Skill
 .taste-skill/chrome-check/
+
+# segurança: nunca versionar segredos, mapas de código nem artefatos internos
+!.env.example
+*.p12
+*.pfx
+.taste-skill/
+.vercel/
