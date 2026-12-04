@@ -12,3 +12,6 @@ BMW/
 *.key
 *.log
 shots/
+
+# perfil temporário do navegador do verificador da Taste Skill
+.taste-skill/chrome-check/
